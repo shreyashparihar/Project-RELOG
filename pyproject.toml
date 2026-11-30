@@ -28,13 +28,22 @@ dependencies = [
     "rich>=13.7.0",
     "pydantic>=2.6.0",
     "pydantic-settings>=2.2.0",
+    "pathspec>=0.11.0",
+    "httpx>=0.27.0",
+    "libcst>=1.1.0",
 ]
 
 [project.optional-dependencies]
+api = [
+    "fastapi>=0.110.0",
+    "uvicorn>=0.28.0",
+]
 dev = [
     "pytest>=8.0.0",
     "ruff>=0.4.0",
     "mypy>=1.10.0",
+    "fastapi>=0.110.0",
+    "uvicorn>=0.28.0",
 ]
 
 [project.scripts]
@@ -47,6 +56,7 @@ packages = ["src/relog"]
 target-version = "py311"
 line-length = 100
 src = ["src", "tests"]
+extend-exclude = ["tests/fixtures", "benchmarks"]
 
 [tool.ruff.lint]
 select = [
@@ -76,4 +86,4 @@ warn_return_any = true
 warn_unused_configs = true
 disallow_untyped_defs = false
 ignore_missing_imports = true
-
+exclude = ["tests/fixtures/", "benchmarks/"]

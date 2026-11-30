@@ -6,6 +6,8 @@ from typing import Any
 
 from pydantic import BaseModel, Field
 
+from relog.scanner.models import ScanInventory, ScannedFile, SkippedFile
+
 
 class FindingStatus(StrEnum):
     """Classification status for a diagnostic finding."""
@@ -30,6 +32,16 @@ class AnalysisSource(StrEnum):
     STATIC = "static"
     LLM = "llm"
     HYBRID = "hybrid"
+
+
+class LLMStatus(StrEnum):
+    """Operational status of the optional LLM reasoning stage."""
+
+    NOT_REQUESTED = "not_requested"
+    COMPLETED = "completed"
+    PARTIAL = "partial"
+    UNAVAILABLE = "unavailable"
+    FAILED = "failed"
 
 
 class Finding(BaseModel):
@@ -99,5 +111,19 @@ class ScanReport(BaseModel):
     summary: ScanSummary = Field(default_factory=ScanSummary)
     findings: list[Finding] = Field(default_factory=list)
     llm_enabled: bool = Field(default=False)
+    llm_status: LLMStatus = Field(default=LLMStatus.NOT_REQUESTED)
     scan_limitations: list[str] = Field(default_factory=list)
 
+
+__all__ = [
+    "AnalysisSource",
+    "Finding",
+    "FindingStatus",
+    "LLMStatus",
+    "ScanInventory",
+    "ScanReport",
+    "ScanSummary",
+    "ScannedFile",
+    "Severity",
+    "SkippedFile",
+]

@@ -1,0 +1,322 @@
+[
+  {
+    "id": "BM-001",
+    "file_name": "bm_001_swallowed_pass.py",
+    "expected_status": "confirmed_local_gap",
+    "expected_category": "swallowed_exception",
+    "rationale": "Exception swallowed silently with pass and no logging.",
+    "patch_supported": true
+  },
+  {
+    "id": "BM-002",
+    "file_name": "bm_002_swallowed_return_none.py",
+    "expected_status": "confirmed_local_gap",
+    "expected_category": "swallowed_exception",
+    "rationale": "Exception suppressed by returning None without logging.",
+    "patch_supported": true
+  },
+  {
+    "id": "BM-003",
+    "file_name": "bm_003_swallowed_return_false.py",
+    "expected_status": "confirmed_local_gap",
+    "expected_category": "swallowed_exception",
+    "rationale": "Exception suppressed by returning False fallback.",
+    "patch_supported": true
+  },
+  {
+    "id": "BM-004",
+    "file_name": "bm_004_swallowed_fallback_zero.py",
+    "expected_status": "confirmed_local_gap",
+    "expected_category": "swallowed_exception",
+    "rationale": "Exception suppressed by returning fallback numeric 0.",
+    "patch_supported": true
+  },
+  {
+    "id": "BM-005",
+    "file_name": "bm_005_swallowed_fallback_list.py",
+    "expected_status": "confirmed_local_gap",
+    "expected_category": "swallowed_exception",
+    "rationale": "Exception suppressed by returning empty list fallback.",
+    "patch_supported": true
+  },
+  {
+    "id": "BM-006",
+    "file_name": "bm_006_logger_exception.py",
+    "expected_status": "already_instrumented",
+    "expected_category": null,
+    "rationale": "Handler properly logs with logger.exception.",
+    "patch_supported": false
+  },
+  {
+    "id": "BM-007",
+    "file_name": "bm_007_logging_exception.py",
+    "expected_status": "already_instrumented",
+    "expected_category": null,
+    "rationale": "Handler properly logs with standard logging.exception.",
+    "patch_supported": false
+  },
+  {
+    "id": "BM-008",
+    "file_name": "bm_008_logger_error_exc_info.py",
+    "expected_status": "already_instrumented",
+    "expected_category": null,
+    "rationale": "Handler logs error with exc_info=True.",
+    "patch_supported": false
+  },
+  {
+    "id": "BM-009",
+    "file_name": "bm_009_logged_and_reraised.py",
+    "expected_status": "already_instrumented",
+    "expected_category": null,
+    "rationale": "Exception is logged and then explicitly re-raised.",
+    "patch_supported": false
+  },
+  {
+    "id": "BM-010",
+    "file_name": "bm_010_reraised_without_log.py",
+    "expected_status": "needs_review",
+    "expected_category": "unlogged_reraise",
+    "rationale": "Exception is re-raised without a local log statement.",
+    "patch_supported": false
+  },
+  {
+    "id": "BM-011",
+    "file_name": "bm_011_global_handler_app_exception.py",
+    "expected_status": "already_instrumented",
+    "expected_category": null,
+    "rationale": "Framework app exception handler captures errors at top level.",
+    "patch_supported": false
+  },
+  {
+    "id": "BM-012",
+    "file_name": "bm_012_vague_log_error.py",
+    "expected_status": "needs_review",
+    "expected_category": "vague_logging",
+    "rationale": "Logging call uses single vague keyword 'error' without context or exc_info.",
+    "patch_supported": false
+  },
+  {
+    "id": "BM-013",
+    "file_name": "bm_013_vague_log_failed.py",
+    "expected_status": "needs_review",
+    "expected_category": "vague_logging",
+    "rationale": "Logging call uses single vague keyword 'failed' without context or exc_info.",
+    "patch_supported": false
+  },
+  {
+    "id": "BM-014",
+    "file_name": "bm_014_http_call_with_local_handler.py",
+    "expected_status": "informational",
+    "expected_category": "unhandled_boundary_http",
+    "rationale": "Network boundary requests.get is present.",
+    "patch_supported": false
+  },
+  {
+    "id": "BM-015",
+    "file_name": "bm_015_http_call_propagating.py",
+    "expected_status": "informational",
+    "expected_category": "unhandled_boundary_http",
+    "rationale": "Network boundary httpx.post propagates to caller.",
+    "patch_supported": false
+  },
+  {
+    "id": "BM-016",
+    "file_name": "bm_016_db_commit_failure.py",
+    "expected_status": "informational",
+    "expected_category": "unhandled_boundary_db",
+    "rationale": "Database commit boundary call is present.",
+    "patch_supported": false
+  },
+  {
+    "id": "BM-017",
+    "file_name": "bm_017_db_query_propagating.py",
+    "expected_status": "informational",
+    "expected_category": "unhandled_boundary_db",
+    "rationale": "Database query boundary call is present.",
+    "patch_supported": false
+  },
+  {
+    "id": "BM-018",
+    "file_name": "bm_018_background_task_swallowed.py",
+    "expected_status": "confirmed_local_gap",
+    "expected_category": "swallowed_exception",
+    "rationale": "Background async task swallows exceptions with pass.",
+    "patch_supported": true
+  },
+  {
+    "id": "BM-019",
+    "file_name": "bm_019_background_task_logged.py",
+    "expected_status": "already_instrumented",
+    "expected_category": null,
+    "rationale": "Background worker properly logs exceptions with context.",
+    "patch_supported": false
+  },
+  {
+    "id": "BM-020",
+    "file_name": "bm_020_simple_function_no_boundary.py",
+    "expected_status": "none",
+    "expected_category": null,
+    "rationale": "Pure arithmetic utility with no boundaries or handlers.",
+    "patch_supported": false
+  },
+  {
+    "id": "BM-021",
+    "file_name": "bm_021_simple_string_formatter.py",
+    "expected_status": "none",
+    "expected_category": null,
+    "rationale": "Pure string helper function with no boundaries or gaps.",
+    "patch_supported": false
+  },
+  {
+    "id": "BM-022",
+    "file_name": "bm_022_sensitive_log_password.py",
+    "expected_status": "needs_review",
+    "expected_category": "vague_logging",
+    "rationale": "Logging call lacks diagnostic exc_info or context.",
+    "patch_supported": false
+  },
+  {
+    "id": "BM-023",
+    "file_name": "bm_023_sensitive_log_token.py",
+    "expected_status": "needs_review",
+    "expected_category": "vague_logging",
+    "rationale": "Logging call uses single generic token without context.",
+    "patch_supported": false
+  },
+  {
+    "id": "BM-024",
+    "file_name": "bm_024_caller_catches_callee.py",
+    "expected_status": "already_instrumented",
+    "expected_category": null,
+    "rationale": "Same-file caller catches and logs exception from helper function.",
+    "patch_supported": false
+  },
+  {
+    "id": "BM-025",
+    "file_name": "bm_025_swallowed_os_error_pass.py",
+    "expected_status": "confirmed_local_gap",
+    "expected_category": "swallowed_exception",
+    "rationale": "File deletion swallows OSError silently with pass.",
+    "patch_supported": true
+  },
+  {
+    "id": "BM-026",
+    "file_name": "bm_026_swallowed_json_decode.py",
+    "expected_status": "confirmed_local_gap",
+    "expected_category": "swallowed_exception",
+    "rationale": "JSON parsing swallows JSONDecodeError with empty dict fallback.",
+    "patch_supported": true
+  },
+  {
+    "id": "BM-027",
+    "file_name": "bm_027_swallowed_key_error.py",
+    "expected_status": "confirmed_local_gap",
+    "expected_category": "swallowed_exception",
+    "rationale": "KeyError swallowed silently with pass.",
+    "patch_supported": true
+  },
+  {
+    "id": "BM-028",
+    "file_name": "bm_028_swallowed_file_not_found.py",
+    "expected_status": "confirmed_local_gap",
+    "expected_category": "swallowed_exception",
+    "rationale": "FileNotFoundError swallowed with None fallback.",
+    "patch_supported": true
+  },
+  {
+    "id": "BM-029",
+    "file_name": "bm_029_logging_info_vague.py",
+    "expected_status": "needs_review",
+    "expected_category": "vague_logging",
+    "rationale": "Logging uses vague 'error' message without exc_info.",
+    "patch_supported": false
+  },
+  {
+    "id": "BM-030",
+    "file_name": "bm_030_custom_exception_swallowed.py",
+    "expected_status": "confirmed_local_gap",
+    "expected_category": "swallowed_exception",
+    "rationale": "Custom domain exception swallowed with pass.",
+    "patch_supported": true
+  },
+  {
+    "id": "BM-031",
+    "file_name": "bm_031_multiple_handlers_one_swallowed.py",
+    "expected_status": "confirmed_local_gap",
+    "expected_category": "swallowed_exception",
+    "rationale": "Multiple handlers where one handler swallows with pass.",
+    "patch_supported": true
+  },
+  {
+    "id": "BM-032",
+    "file_name": "bm_032_multiple_handlers_all_logged.py",
+    "expected_status": "already_instrumented",
+    "expected_category": null,
+    "rationale": "Multiple handlers all properly logged.",
+    "patch_supported": false
+  },
+  {
+    "id": "BM-033",
+    "file_name": "bm_033_chained_exception_raise.py",
+    "expected_status": "already_instrumented",
+    "expected_category": null,
+    "rationale": "Exception chained with raise ... from err preserves cause context.",
+    "patch_supported": false
+  },
+  {
+    "id": "BM-034",
+    "file_name": "bm_034_async_swallowed_exception.py",
+    "expected_status": "confirmed_local_gap",
+    "expected_category": "swallowed_exception",
+    "rationale": "Async coroutine swallows exception with pass.",
+    "patch_supported": true
+  },
+  {
+    "id": "BM-035",
+    "file_name": "bm_035_async_logged_exception.py",
+    "expected_status": "already_instrumented",
+    "expected_category": null,
+    "rationale": "Async coroutine logs exception with logger.exception.",
+    "patch_supported": false
+  },
+  {
+    "id": "BM-036",
+    "file_name": "bm_036_http_delete_boundary.py",
+    "expected_status": "informational",
+    "expected_category": "unhandled_boundary_http",
+    "rationale": "HTTP delete call boundary.",
+    "patch_supported": false
+  },
+  {
+    "id": "BM-037",
+    "file_name": "bm_037_database_rollback_unlogged.py",
+    "expected_status": "confirmed_local_gap",
+    "expected_category": "swallowed_exception",
+    "rationale": "Database rollback in except handler but no log statement.",
+    "patch_supported": true
+  },
+  {
+    "id": "BM-038",
+    "file_name": "bm_038_nested_try_blocks.py",
+    "expected_status": "confirmed_local_gap",
+    "expected_category": "swallowed_exception",
+    "rationale": "Nested try block where inner handler swallows exception.",
+    "patch_supported": true
+  },
+  {
+    "id": "BM-039",
+    "file_name": "bm_039_clean_class_methods.py",
+    "expected_status": "none",
+    "expected_category": null,
+    "rationale": "Clean class methods without error handling or external boundaries.",
+    "patch_supported": false
+  },
+  {
+    "id": "BM-040",
+    "file_name": "bm_040_sensitive_request_body_log.py",
+    "expected_status": "needs_review",
+    "expected_category": "vague_logging",
+    "rationale": "Vague log keyword 'failed' in handler.",
+    "patch_supported": false
+  }
+]
